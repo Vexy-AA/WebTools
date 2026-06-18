@@ -23,6 +23,7 @@
 <script type="text/javascript" src="../Libraries/FileSaver.js"></script>
 <script type="text/javascript" src="../Libraries/LogHelpers.js"></script>
 <script type="text/javascript" src="magfit.js"></script>
+<script type="text/javascript" src="../Libraries/URLLoad.js"></script>
 
 </head>
 
@@ -65,7 +66,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td>
             <fieldset style="width:200px;height:80px">
                 <legend>Analysis time
-                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
                     data-tippy-content='Start and end times for MAGFit, automatically updated from the selected portion of the log shown in the Flight Data plot. The Calculate button must be clicked after any change of start/end time.'
                     data-tippy-maxWidth='750px'/>
                 </legend>
@@ -79,7 +80,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td>
             <fieldset style="width:200px;height:80px" id="ATTITUDE">
                 <legend>Attitude source
-                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
                     data-tippy-content='Select the attitude source that will be used for the MAGFit, this should best represent the true attitude of the vehicle, typically the default is fine, if you know there were EKF issues using DCM may give better results. The Calculate button must be clicked after any change of source.'
                     data-tippy-maxWidth='750px'/>
                 </legend>
@@ -93,7 +94,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td style="width: 300px;"></td>
         <td style="text-align:right; vertical-align:top">
             <input id="OpenIn" type="button" value="Open In" disabled><br><br><br>
-            <img id="TT" src="../images/question-circle.svg" width="30px" 
+            <img id="TT" src="../images/question-circle.svg" width="30px"
                 data-tippy-content='Load a .bin log file using the file button. "Open In" opens the log in one of the other WebTools. If Analysis time or Attitude source are changed the Calculate button should be used to re-calculate the MAGFit.',
                 data-tippy-maxWidth='750px'
             />
@@ -106,7 +107,7 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Flight Data
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
         data-tippy-content='Zoom into a section of the flight to change the Analysis time then click "Calculate". Selecting the flying section of the log with heading changes and various throttle levels should give the best results.',
         data-tippy-maxWidth='750px'/>
     </h2>
@@ -116,7 +117,7 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Expected vs measured body frame magnetic field
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
         data-tippy-content='Per compass status and options, use checkboxes to select calibrations for comparison. Plots show results of calibrations in X Y and Z axis.'
         data-tippy-maxWidth='750px'/>
     </h2>
@@ -151,8 +152,8 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Yaw change
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
-        data-tippy-content='Change in yaw resulting from MAGFit. The first plot is change in yaw between new MAGFit calibration and the existing calibration. 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
+        data-tippy-content='Change in yaw resulting from MAGFit. The first plot is change in yaw between new MAGFit calibration and the existing calibration.
                             The second plot is projected change in yaw between new MAGFit calibration and the selected attitude source.'
         data-tippy-maxWidth='750px'/>
     </h2>
@@ -163,7 +164,7 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Field length
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
         data-tippy-content='Comparison of field length &radic;(X&#178; + Y&#178; + Z&#178;). field length errors may coincide with current draw.
                             Significant correlation could mean using battery compensation would give better results, if correlation remains when using a compensated calibration a hardware fix may been required to move the compass further from the interference source.'
         data-tippy-maxWidth='750px'/>
@@ -174,8 +175,8 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Motor compensation sources
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
-        data-tippy-content='Battery current for comparison with field length and calibration error. 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
+        data-tippy-content='Battery current for comparison with field length and calibration error.
                             Significant correlation could mean using battery compensation would give better results, if correlation remains when using a compensated calibration a hardware fix may been required to move the compass further from the interference source.'
         data-tippy-maxWidth='750px'/>
     </h2>
@@ -185,8 +186,8 @@ For best results use a flight log that covers as many orientations as possible. 
 
 <table><tr><td style="width:1200px">
     <h2 style="text-align:center">Calibration error
-        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
-        data-tippy-content='First plot shows the error (e.g. difference) over time between the selected calibrations and the expected world magnetic model. Second plot is mean error compared for all selected, the value is the normalized area under the curve of the first plot. 
+        <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
+        data-tippy-content='First plot shows the error (e.g. difference) over time between the selected calibrations and the expected world magnetic model. Second plot is mean error compared for all selected, the value is the normalized area under the curve of the first plot.
         Error over time can be used to correlate with compensation sources. Mean error can be used to compare between calibrations.'
         data-tippy-maxWidth='750px'/>
     </h2>
@@ -200,7 +201,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td>
             <fieldset>
                 <legend>Compass 1 parameters
-                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
                     data-tippy-content='Selected calibration parameters for the first compass. These will be saved in the downloaded parameter file if "Save Parameters" is clicked.'
                     data-tippy-maxWidth='750px'/>
                 </legend>
@@ -244,7 +245,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td>
             <fieldset style="width:350px">
                 <legend>Compass 2 parameters
-                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
                     data-tippy-content='Selected calibration parameters for the second compass. These will be saved in the downloaded parameter file if "Save Parameters" is clicked.'
                     data-tippy-maxWidth='750px'/>
                 </legend>
@@ -288,7 +289,7 @@ For best results use a flight log that covers as many orientations as possible. 
         <td>
             <fieldset style="width:350px">
                 <legend>Compass 3 parameters
-                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom" 
+                    <img id="TT" src="../images/question-circle.svg" style="width: 1em; vertical-align: bottom"
                     data-tippy-content='Selected calibration parameters for the third compass. These will be saved in the downloaded parameter file if "Save Parameters" is clicked.'
                     data-tippy-maxWidth='750px'/>
                 </legend>
@@ -346,7 +347,7 @@ For best results use a flight log that covers as many orientations as possible. 
 <script>
 
     window.onerror = function(msg, url, linenumber) {
-        alert('Sorry, something went wrong.\n\n' + 
+        alert('Sorry, something went wrong.\n\n' +
                 'Please try a hard reload of this page to clear its cache.\n\n' +
                 'If the error persists open an issue on the GitHub repo.\n' +
                 'Include a copy of the log and the following error message:\n\n' +
@@ -380,7 +381,7 @@ For best results use a flight log that covers as many orientations as possible. 
         parameter_set_disable(param, true)
     }
 
-    setup_plots() 
+    setup_plots()
 
     function readFile(e) {
         const file = e.files[0]
@@ -389,7 +390,7 @@ For best results use a flight log that covers as many orientations as possible. 
         }
         let reader = new FileReader()
         reader.onload = function (e) {
-            loading_call( async () => { 
+            loading_call( async () => {
                 await load(reader.result)
                 document.title = "MAGFit: " + file.name
             })
