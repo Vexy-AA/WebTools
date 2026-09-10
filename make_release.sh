@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # ---- configuration -----------------------------------------------------------
-TOOLS=(MAGFit HardwareReport StreamStats Dev)
+TOOLS=(MAGFit HardwareReport StreamStats Dev)   # Dev = "work in progress" landing page that links to StreamStats
 EXTRA=(index.html LICENSE Readme.md)          # always included
 SUBMODULES=(modules/JsDataflashParser modules/plotly.js)   # needed by the tools above
 # ------------------------------------------------------------------------------
@@ -71,7 +71,11 @@ rm -f "$LOG"
 
 [ "$MODE" = check ] && exit 0
 
-tar -C "$STAGE" -czf "$OUT" .
+# Normalise permissions: nginx runs as www-data, and mktemp -d gives 0700.
+chmod 755 "$STAGE"
+find "$STAGE" -type d -exec chmod 755 {} +
+find "$STAGE" -type f -exec chmod 644 {} +
+tar -C "$STAGE" --owner=0 --group=0 -czf "$OUT" .
 echo
 echo "Wrote $OUT ($(du -h "$OUT" | cut -f1))"
 
